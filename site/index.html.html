@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Zeyad Shadad</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F7F7;--card:#fff;--ink:#12303A;--mute:#5C7580;--pri:#0E5A66;--pri-ink:#fff;--acc:#F2A33A;--line:#D5E3E6;--ok:#1E8E5A;--bad:#C0392B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1C21;--card:#14292F;--ink:#E6F1F3;--mute:#8FA9B1;--pri:#4FB3C2;--pri-ink:#07252B;--acc:#F2A33A;--line:#244049;--ok:#4CC38A;--bad:#F0786B}}
+:root[data-theme="dark"]{--bg:#0D1C21;--card:#14292F;--ink:#E6F1F3;--mute:#8FA9B1;--pri:#4FB3C2;--pri-ink:#07252B;--acc:#F2A33A;--line:#244049;--ok:#4CC38A;--bad:#F0786B}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;font-weight:800;margin:0 0 4px}
+h2{font-size:20px;font-weight:700;margin:0 0 12px}
+p{margin:0 0 12px;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:700;padding:10px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input[type=text],input[type=tel],input[type=password]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade{border:2px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;font-weight:700;background:var(--bg)}
+.grade small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grade input{position:absolute;opacity:0;pointer-events:none}
+.grade:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}
+.grade:has(input:focus-visible){outline:3px solid var(--acc)}
+.btn{width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--pri);color:var(--pri-ink);font:inherit;font-weight:800;padding:14px;cursor:pointer;font-size:17px}
+.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pill{background:var(--acc);color:#3a2400;font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
+.link{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;text-decoration:underline}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:right;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer}
+.lesson .ic{flex:none;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--pri) 14%,var(--card));display:grid;place-items:center;font-size:20px}
+.lesson b{display:block}
+.lesson span{font-size:14px;color:var(--mute)}
+.q{margin-bottom:18px}
+.q b{display:block;margin-bottom:8px}
+.opt{display:block;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.opt:has(input:checked){border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,var(--card))}
+.opt input{margin-inline-end:8px}
+.video{aspect-ratio:16/9;border-radius:14px;background:#0E2A31;color:#cfe6ea;display:grid;place-items:center;text-align:center;padding:16px;margin-bottom:14px}
+.hide{display:none}
+.res{padding:12px 14px;border-radius:12px;margin-top:14px;font-weight:700}
+.res.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.res.no{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.price{margin-inline-start:auto;flex:none;background:var(--acc);color:#3a2400;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px}
+.num{font-size:28px;font-weight:800;letter-spacing:1px;direction:ltr;text-align:center;background:var(--bg);border:1.5px dashed var(--pri);border-radius:12px;padding:12px;margin:10px 0}
+.note{background:color-mix(in srgb,var(--acc) 18%,var(--card));border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px}
+.tile.lock{opacity:.55}
+.prev{margin-top:22px;text-align:center;font-size:13px;color:var(--mute)}
+.prev button{margin-top:6px;border:1.5px dashed var(--mute);background:transparent;color:var(--mute);font:inherit;border-radius:10px;padding:8px 12px;cursor:pointer}
+input[type=number]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.orow{display:flex;gap:8px;align-items:center;margin-top:8px}.orow input[type=text]{flex:1}
+.sm{margin:10px 8px 0 0;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer}
+.sm.bad{color:var(--bad);border-color:var(--bad)}
+.gap{height:10px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%234FB3C2' stroke-opacity='.13' stroke-width='1.5'%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3Ccircle cx='56' cy='46' r='3'/%3E%3Cpath d='M34 33l19 11'/%3E%3Cpath d='M110 20l15 9v18l-15 9-15-9V29z'/%3E%3Cg transform='translate%28120 120%29'%3E%3Cellipse rx='22' ry='9'/%3E%3Cellipse rx='22' ry='9' transform='rotate%2860%29'/%3E%3Cellipse rx='22' ry='9' transform='rotate%28120%29'/%3E%3Ccircle r='3'/%3E%3C/g%3E%3Cpath d='M20 120h14M27 113v14'/%3E%3C/svg%3E");background-attachment:fixed}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:18px;margin-bottom:18px;color:var(--pri-ink);background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 55%,#1a2f8a))}
+.hero h2{margin:0 0 4px;font-size:20px}.hero p{margin:0;color:inherit;opacity:.88;font-size:14px}
+.hero svg{position:absolute;inset-inline-end:-16px;top:50%;margin-top:-60px;width:120px;height:120px;opacity:.3;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hero svg{animation:none}}
+.vbox{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.vbox:fullscreen{aspect-ratio:auto;border-radius:0}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wm{position:absolute;z-index:2;pointer-events:none;color:#fff;opacity:.45;font-size:13px;font-weight:700;text-shadow:0 0 3px #000;direction:ltr;transition:top 1s,left 1s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="boot"><p style="text-align:center;margin-top:60px">جاري التحميل...</p></section>
+<section id="auth" class="hide">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 64 64" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg></div><div><h1 dir="ltr" style="text-align:right">Mr. Zeyad Shadad</h1><p style="margin:0;text-align:right" dir="ltr">Science and Integrated Science</p></div></div>
+  <div class="card">
+    <div class="tabs"><button id="tNew" class="on" type="button">حساب جديد</button><button id="tIn" type="button">تسجيل دخول</button></div>
+    <div id="fName"><label for="name">اسم الطالب</label><input id="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمد"></div>
+    <label for="email">الإيميل</label><input id="email" type="text" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@gmail.com"><div id="fPhone"><label for="phone">رقم الموبايل (للتواصل)</label><input id="phone" type="text" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx"></div>
+    <label for="pass">كلمة المرور</label><input id="pass" type="password" autocomplete="current-password" placeholder="6 حروف أو أرقام على الأقل">
+    <div id="fGrade"><label>نوع الطالب</label><div class="grades"><label class="grade"><input type="radio" name="stype" value="center">طالب سنتر<small>بتحضر معانا في السنتر</small></label><label class="grade"><input type="radio" name="stype" value="online">طالب أونلاين<small>بتذاكر من البيت</small></label></div><label>الصف الدراسي</label>
+      <div class="grades">
+        <label class="grade"><input type="radio" name="grade" value="prep3">تالتة إعدادي<small>الصف الثالث الإعدادي</small></label>
+        <label class="grade"><input type="radio" name="grade" value="sec1">أولى ثانوي<small>الصف الأول الثانوي</small></label>
+      </div></div>
+    <button class="link" id="fp" type="button" style="display:none;margin-top:8px">نسيت كلمة المرور؟</button>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go" type="button">إنشاء الحساب</button>
+  </div>
+</section>
+
+<section id="chs" class="hide">
+  <div class="top"><div><h2 id="hi" style="margin:0"></h2><span class="pill" id="gp"></span></div><button class="link" id="out" type="button">خروج</button></div>
+  <div id="annBox"></div>
+  <div class="hero"><svg viewBox="0 0 64 64" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><h2>اتعلّم العلوم بطريقة أسهل 🔬</h2><p>Science · Integrated Science</p></div>
+  <h2>الشباتر</h2><div id="chList"></div>
+</section>
+
+<section id="lss" class="hide">
+  <button class="link" data-go="chs" type="button" style="margin-bottom:12px">← رجوع للشباتر</button>
+  <h2 id="chName"></h2><div id="lsList"></div>
+</section>
+
+<section id="les" class="hide">
+  <button class="link" data-go="lss" type="button" style="margin-bottom:12px">← رجوع للحصص</button>
+  <h2 id="lsName"></h2><div id="lsBody"></div>
+</section>
+
+<section id="qz" class="hide">
+  <button class="link" data-go="les" type="button" style="margin-bottom:12px">← رجوع للحصة</button>
+  <h2>الكويز</h2><p id="tmr" style="font-weight:800;color:var(--bad);margin:0 0 8px"></p>
+  <div class="card"><div id="qs"></div><button class="btn" id="sub" type="button">تسليم الكويز</button><div id="res"></div></div>
+</section>
+
+<section id="vd" class="hide">
+  <button class="link" data-go="les" type="button" style="margin-bottom:12px">← رجوع للحصة</button>
+  <h2 id="vTitle"></h2>
+  <div id="vBox"></div>
+</section>
+<section id="adm" class="hide">
+  <div class="top"><div><h2 style="margin:0">لوحة التحكم</h2><span class="pill">المدرس</span></div><button class="link" id="aOut" type="button">خروج</button></div>
+  <div class="tabs" style="grid-template-columns:1fr 1fr 1fr"><button id="tC" class="on" type="button">المحتوى</button><button id="tS" type="button">الطلاب</button><button id="tR" type="button">الطلبات</button></div>
+  <div id="admBody"></div>
+</section>
+<section id="ed" class="hide">
+  <button class="link" id="edBack" type="button" style="margin-bottom:12px">← رجوع للوحة التحكم</button>
+  <h2>تعديل الحصة</h2><div id="edBody"></div>
+</section>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,deleteField,collection,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var app=initializeApp({apiKey:"AIzaSyABEhiFIvpSNLg5UYK7QajULyvwem7vMrs",authDomain:"zeyad-shadad-science.firebaseapp.com",projectId:"zeyad-shadad-science",storageBucket:"zeyad-shadad-science.firebasestorage.app",messagingSenderId:"624924900469",appId:"1:624924900469:web:3712069b5f645100a50c3c"});
+var auth=getAuth(app),db=getFirestore(app),TEACHER="zeyad.shadadd@gmail.com",BUSY=false,REQ={},WM=null;
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function fail(){alert("مش قادر يحفظ. اتأكد من النت وجرّب تاني.")}
+function MSG(x){var c=x.code||"";if(c.indexOf("email-already-in-use")>-1)return "الإيميل ده مسجل قبل كده. اختار تسجيل دخول.";if(/invalid-credential|wrong-password|user-not-found/.test(c))return "الإيميل أو كلمة المرور غلط.";if(c.indexOf("network")>-1)return "مفيش نت. جرّب تاني.";if(c.indexOf("permission")>-1)return "مفيش صلاحية. اتأكد من قواعد الأمان.";return "حصل خطأ. جرّب تاني."}
+function saveCat(g){return setDoc(doc(db,"catalog",g),{ch:CH[g].map(function(c){return {id:c.id,n:c.n,l:c.l.map(function(x){return {id:x.id,t:x.t,p:x.p}})}})}).catch(fail)}
+function saveLes(x){return setDoc(doc(db,"lessons",x.id),{q:x.q,s:x.s,e:x.e,h:x.h,m:x.m||0}).catch(fail)}
+async function loadAdmin(){
+ for(var g of ["sec1","prep3"]){var c=await getDoc(doc(db,"catalog",g));CH[g]=c.exists()?(c.data().ch||[]):[]}
+ var m={};(await getDocs(collection(db,"lessons"))).forEach(function(d){m[d.id]=d.data()});
+ ["sec1","prep3"].forEach(function(g){CH[g].forEach(function(c){c.l.forEach(function(x){var d=m[x.id]||{};x.q=d.q||[];x.m=d.m||0;x.s=d.s||"";x.e=d.e||"";x.h=d.h||""})})});
+ var an=await getDoc(doc(db,"settings","ann"));ANN=an.exists()?(an.data().t||""):"";
+ REQS=[];(await getDocs(collection(db,"requests"))).forEach(function(d){REQS.push(Object.assign({id:d.id},d.data()))});STU=[];ACT={};
+ (await getDocs(collection(db,"students"))).forEach(function(d){var v=d.data();STU.push({id:d.id,name:v.name,g:v.g,phone:v.phone,t:v.t||"online",off:!!v.off});Object.keys(v.acc||{}).forEach(function(k){if(v.acc[k])ACT[d.id+"-"+k]=true})})}
+async function route(u){
+ if((u.email||"").toLowerCase()===TEACHER){await loadAdmin();AT="c";renderAdm();return}
+ var s=await getDoc(doc(db,"students",u.uid));
+ if(!s.exists()){await signOut(auth);$("err").textContent="الحساب ده مش متسجل كطالب";return}
+ var d=s.data();if(d.off){$("err").textContent="حسابك موقوف. كلّم مستر زياد.";await signOut(auth);return}
+ var did="";try{did=localStorage.getItem("zs_dev")||"";if(!did){did=uid();localStorage.setItem("zs_dev",did)}}catch(_){did="x"}
+ var dr=doc(db,"students",u.uid,"dev","list"),ds=await getDoc(dr),ids=ds.exists()?(ds.data().ids||[]):[];
+ if(ids.indexOf(did)<0){if(ids.length>=2){$("err").textContent="الحساب ده مفتوح على جهازين بالفعل. كلّم مستر زياد.";await signOut(auth);return}await setDoc(dr,{ids:ids.concat([did])})}
+ U={id:u.uid,name:d.name,g:d.g,phone:d.phone,t:d.t||"online"};ACT={};
+ Object.keys(d.acc||{}).forEach(function(k){if(d.acc[k])ACT[U.id+"-"+k]=true});
+ REQ={};(await getDocs(query(collection(db,"requests"),where("uid","==",U.id)))).forEach(function(d){REQ[d.id]=1});var c=await getDoc(doc(db,"catalog",U.g));CH[U.g]=c.exists()?(c.data().ch||[]):[];
+ var an=await getDoc(doc(db,"settings","ann")),at=an.exists()?(an.data().t||""):"";$("annBox").innerHTML="";if(at)$("annBox").appendChild(el("div","note","📢 "+at));
+ renderChs()}
+
+var NUM="01017754175";
+var CH={sec1:[],prep3:[]};
+var GN={prep3:"تالتة إعدادي",sec1:"أولى ثانوي"};
+var $=function(i){return document.getElementById(i)};
+var mode="new",U=null,ci=0,li=0,ACT={},DONE={};
+var IDS=["boot","auth","chs","lss","les","qz","vd","adm","ed"];
+function show(id){if(id!=="vd")clearInterval(WM);IDS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+function key(){return U.id+"-"+CH[U.g][ci].l[li].id}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function row(icon,title,sub,right,fn){
+ var b=el("button","lesson");b.type="button";b.appendChild(el("div","ic",icon));
+ var d=el("div");d.appendChild(el("b","",title));if(sub)d.appendChild(el("span","",sub));b.appendChild(d);
+ if(right)b.appendChild(el("div","price",right));b.onclick=fn;return b}
+function setMode(m){mode=m;$("tNew").classList.toggle("on",m==="new");$("tIn").classList.toggle("on",m==="in");
+ $("fName").classList.toggle("hide",m==="in");$("fGrade").classList.toggle("hide",m==="in");$("fPhone").classList.toggle("hide",m==="in");$("fp").style.display=m==="in"?"block":"none";
+ $("go").textContent=m==="new"?"إنشاء الحساب":"دخول";$("err").textContent=""}
+$("tNew").onclick=function(){setMode("new")};$("tIn").onclick=function(){setMode("in")};
+$("go").onclick=async function(){
+ var n=$("name").value.trim(),p=$("phone").value.trim(),em=$("email").value.trim(),w=$("pass").value,g=document.querySelector("input[name=grade]:checked"),st=document.querySelector("input[name=stype]:checked"),e=$("err"),bt=$("go");
+ if(!/^\S+@\S+\.\S+$/.test(em))return e.textContent="اكتب الإيميل صح";
+ if(mode==="new"){
+  if(!n)return e.textContent="اكتب اسم الطالب";
+  if(!/^01\d{9}$/.test(p))return e.textContent="رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01";
+  if(w.length<6)return e.textContent="كلمة المرور لازم تكون 6 على الأقل";
+  if(!st)return e.textContent="اختار طالب سنتر ولا طالب أونلاين";
+  if(!g)return e.textContent="اختار الصف الدراسي";
+ }else if(w.length<6)return e.textContent="راجع الإيميل وكلمة المرور";
+ e.textContent="";bt.disabled=true;
+ try{
+  if(mode==="new"){BUSY=true;var cr=await createUserWithEmailAndPassword(auth,em,w);
+   await setDoc(doc(db,"students",cr.user.uid),{name:n,phone:p,g:g.value,t:st.value,at:serverTimestamp()});BUSY=false;await route(cr.user)}
+  else await signInWithEmailAndPassword(auth,em,w);
+ }catch(x){BUSY=false;e.textContent=MSG(x);if(mode==="new"&&auth.currentUser)auth.currentUser.delete().catch(function(){})}
+ bt.disabled=false};
+$("fp").onclick=async function(){var em=$("email").value.trim(),e=$("err");if(!/^\S+@\S+\.\S+$/.test(em))return e.textContent="اكتب إيميلك الأول";
+ try{await sendPasswordResetEmail(auth,em);e.textContent="لو الإيميل مسجل هيوصلك رابط لتغيير كلمة المرور. دوّر في Spam كمان."}catch(x){e.textContent=MSG(x)}};
+function renderChs(){
+ $("hi").textContent="أهلاً "+U.name;$("gp").textContent=GN[U.g]+" · "+(U.t==="center"?"سنتر":"أونلاين");
+ var l=$("chList");l.innerHTML="";
+ CH[U.g].forEach(function(c,i){l.appendChild(row(["🧬","⚛️","🔬","🧪","🧲","⚡"][i%6],c.n,c.l.length+" حصص",null,function(){ci=i;renderLss()}))});
+ if(!CH[U.g].length)l.appendChild(el("p","","لسه مفيش محتوى. هيتضاف قريب."));
+ show("chs")}
+function renderLss(){
+ var c=CH[U.g][ci];$("chName").textContent=c.n;var l=$("lsList");l.innerHTML="";
+ c.l.forEach(function(x,i){li=i;var on=ACT[key()];
+  l.appendChild(row(on?"✅":"🔒",x.t,on?"مفعّلة":"محتاجة تفعيل",U.t==="center"?null:x.p+" جنيه",function(){li=i;renderLes()}))});
+ show("lss")}
+function renderLes(){stopTm();
+ var x=CH[U.g][ci].l[li],b=$("lsBody");b.innerHTML="";$("lsName").textContent=x.t;
+ if(ACT[key()]&&!x.ld){b.appendChild(el("p","","جاري التحميل..."));show("les");
+  getDoc(doc(db,"lessons",x.id)).then(function(r){var d=r.exists()?r.data():{};x.q=d.q||[];x.m=d.m||0;x.s=d.s||"";x.e=d.e||"";x.h=d.h||"";x.ld=1;renderLes()}).catch(function(){b.innerHTML="";b.appendChild(el("p","","حصل خطأ في التحميل. جرّب تاني."))});return}
+ if(!ACT[key()]){
+  var c=el("div","card");
+  if(U.t==="center"){c.appendChild(el("h2","","الحصة دي لسه ما اتفعّلتش"));c.appendChild(el("p","","مستر زياد هيفعّلها لك."));b.appendChild(c);show("les");return}
+  c.appendChild(el("h2","","سعر الحصة: "+x.p+" جنيه"));
+  c.appendChild(el("p","","حوّل المبلغ على الرقم ده (انستا باي أو فودافون كاش):"));
+  c.appendChild(el("div","num",NUM));
+  var cp=el("button","btn ghost","نسخ الرقم");cp.type="button";cp.style.marginTop="0";
+  cp.onclick=function(){try{navigator.clipboard.writeText(NUM);cp.textContent="تم النسخ"}catch(e){cp.textContent="انسخ الرقم يدويًا"}};
+  c.appendChild(cp);
+  c.appendChild(el("div","note","سيتم التفعيل بعد الموافقة (بعد الدفع)."));
+  var rk=U.id+"_"+x.id;
+  if(REQ[rk]){c.appendChild(el("div","note","طلبك اتبعت لمستر زياد. هيتم التفعيل بعد التأكد من التحويل."))}
+  else{c.appendChild(el("label","","الرقم اللي حوّلت منه"));var fi=inp("","01xxxxxxxxx");fi.dir="ltr";c.appendChild(fi);
+   var rb=btn("أنا حوّلت","btn",function(){var f=fi.value.trim();if(!/^01\d{9}$/.test(f)){fi.focus();return}rb.disabled=true;
+    setDoc(doc(db,"requests",rk),{uid:U.id,name:U.name,phone:U.phone,lid:x.id,lt:x.t,p:x.p,from:f,at:serverTimestamp()}).then(function(){REQ[rk]=1;renderLes()}).catch(function(){rb.disabled=false;fail()})});c.appendChild(rb)}
+  b.appendChild(c);
+ }else{
+  var d=DONE[key()];
+  b.appendChild(row("🧪","الكويز","امتحن قبل الشرح",null,function(){openQuiz()}));
+  b.appendChild(row(d?"🎬":"🔒","حل الكويز",d?"فيديو":"يفتح بعد ما تحل الكويز",null,function(){if(d)openVid("حل الكويز",x.s)}));
+  b.appendChild(row("📚","حصة الشرح","فيديو",null,function(){openVid("حصة الشرح",x.e)}));
+  b.appendChild(row("📝","الواجب","فيديو حل الواجب",null,function(){openVid("الواجب",x.h)}));
+ }
+ show("les")}
+function ytId(u){var m=(u||"").match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([\w-]{11})/);return m?m[1]:null}
+function openVid(t,u){$("vTitle").textContent=t;var v=$("vBox");v.innerHTML="";var id=ytId(u);
+ if(!id){v.appendChild(el("div","video",u?"اللينك مش صحيح":"الفيديو لسه ما اتضافش"));show("vd");return}
+ var bx=el("div","vbox"),f=document.createElement("iframe"),w=el("div","wm",U.name+" · "+U.phone);
+ f.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0&modestbranding=1&playsinline=1";f.allow="encrypted-media; picture-in-picture";f.title=t;
+ bx.appendChild(f);bx.appendChild(w);v.appendChild(bx);
+ v.appendChild(btn("ملء الشاشة","btn ghost",function(){if(bx.requestFullscreen)bx.requestFullscreen()}));
+ show("vd");var mv=function(){w.style.top=(8+Math.random()*70)+"%";w.style.left=(4+Math.random()*50)+"%"};mv();WM=setInterval(mv,6000)}
+function openQuiz(){
+ var x=CH[U.g][ci].l[li];$("res").innerHTML="";var q=$("qs");q.innerHTML="";
+ QV(x).forEach(function(it,qi){var w=el("div","q");w.appendChild(el("b","",(qi+1)+". "+it.q));
+  it.o.forEach(function(o,oi){var lb=el("label","opt");var r=document.createElement("input");r.type="radio";r.name="q"+qi;r.value=oi;lb.appendChild(r);lb.appendChild(el("span","",o));w.appendChild(lb)});
+  q.appendChild(w)});
+ $("sub").classList.remove("hide");stopTm();
+ if(x.m>0){var end=Date.now()+x.m*60000,tk=function(){var t2=Math.max(0,Math.round((end-Date.now())/1000));$("tmr").textContent="الوقت المتبقي: "+Math.floor(t2/60)+":"+("0"+t2%60).slice(-2);if(t2<=0)submitQuiz(true)};tk();TM=setInterval(tk,1000)}
+ show("qz")}
+var TM=null;
+function stopTm(){if(TM){clearInterval(TM);TM=null}$("tmr").textContent=""}
+function submitQuiz(auto){
+ var x=CH[U.g][ci].l[li],ok=0,all=true,r=$("res"),Q=QV(x);
+ Q.forEach(function(it,qi){var c=document.querySelector("input[name=q"+qi+"]:checked");if(!c)all=false;else if(+c.value===it.a)ok++});
+ if(!all&&!auto){r.innerHTML="";r.appendChild(el("div","res no","جاوب على كل الأسئلة الأول"));return}
+ stopTm();DONE[key()]=true;$("sub").classList.add("hide");r.innerHTML="";
+ setDoc(doc(db,"students",U.id,"scores",x.id),{s:ok,n:Q.length,at:serverTimestamp()}).catch(function(){});
+ r.appendChild(el("div","res ok",(auto?"الوقت خلص. ":"")+"درجتك: "+ok+" من "+Q.length+". حل الكويز اتفتح لك."));
+ var b=el("button","btn ghost","رجوع للحصة");b.type="button";b.onclick=renderLes;r.appendChild(b)}
+$("sub").onclick=function(){submitQuiz(false)};
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-go");
+ if(t==="chs")renderChs();else if(t==="lss")renderLss();else renderLes()}});
+$("out").onclick=function(){signOut(auth)};
+
+var STU=[],AG="sec1",AT="c",EL=null,SF="all",REQS=[],SQ="",OP={},SC={},ANN="";
+function QV(x){return x.q.filter(function(i){return i.q&&i.o.length>1})}
+function inp(v,ph,t){var i=document.createElement("input");i.type=t||"text";i.value=v;i.placeholder=ph||"";return i}
+function btn(t,c,fn){var b=el("button",c,t);b.type="button";b.onclick=fn;return b}
+function del(t,fn){var b=btn(t,"sm bad",function(){if(b.dataset.s)fn();else{b.dataset.s=1;b.textContent="تأكيد الحذف؟"}});return b}
+function renderAdm(){var r=$("admBody");r.innerHTML="";
+ $("tC").className=AT==="c"?"on":"";$("tS").className=AT==="s"?"on":"";
+ $("tR").className=AT==="r"?"on":"";$("tR").textContent="الطلبات"+(REQS.length?" ("+REQS.length+")":"");
+ if(AT==="c")admContent(r);else if(AT==="r")admReq(r);else admStudents(r);show("adm")}
+function admContent(r){
+ var ac=el("div","card");ac.style.marginBottom="14px";ac.appendChild(el("b","","📢 إعلان للطلاب"));var ai=inp(ANN,"اكتب الإعلان هنا");ai.style.marginTop="8px";ac.appendChild(ai);
+ ac.appendChild(btn("نشر","sm",function(){ANN=ai.value.trim();setDoc(doc(db,"settings","ann"),{t:ANN}).then(function(){alert("اتنشر")}).catch(fail)}));
+ ac.appendChild(btn("مسح الإعلان","sm bad",function(){ANN="";ai.value="";setDoc(doc(db,"settings","ann"),{t:""}).catch(fail)}));r.appendChild(ac);
+ var gs=el("div","tabs");gs.style.marginTop="4px";
+ ["sec1","prep3"].forEach(function(g){gs.appendChild(btn(GN[g],AG===g?"on":"",function(){AG=g;renderAdm()}))});
+ r.appendChild(gs);
+ CH[AG].forEach(function(c,k){
+  var cd=el("div","card");cd.style.marginBottom="14px";
+  var ni=inp(c.n,"اسم الشابتر");ni.style.fontWeight="800";ni.onchange=function(){c.n=ni.value.trim()||c.n;saveCat(AG)};cd.appendChild(ni);cd.appendChild(el("div","gap"));
+  c.l.forEach(function(x){cd.appendChild(row("✏️",x.t,QV(x).length+" أسئلة",x.p+" جنيه",function(){EL=x;drawEd()}))});
+  cd.appendChild(btn("＋ حصة جديدة","sm",function(){var nx={id:uid(),t:"حصة جديدة",p:50,q:[],s:"",e:"",h:""};c.l.push(nx);saveLes(nx);saveCat(AG);renderAdm()}));
+  cd.appendChild(del("حذف الشابتر",function(){var dc=CH[AG].splice(k,1)[0];dc.l.forEach(function(x){deleteDoc(doc(db,"lessons",x.id)).catch(fail)});saveCat(AG);renderAdm()}));
+  r.appendChild(cd)});
+ r.appendChild(btn("＋ شابتر جديد","btn ghost",function(){CH[AG].push({id:uid(),n:"شابتر جديد",l:[]});saveCat(AG);renderAdm()}))}
+function admReq(r){
+ if(!REQS.length){r.appendChild(el("p","","مفيش طلبات تفعيل دلوقتي."));return}
+ REQS.forEach(function(q){
+  var cd=el("div","card");cd.style.marginBottom="12px";
+  cd.appendChild(el("b","",q.name+" · "+q.phone));cd.appendChild(el("p","",q.lt+" · "+q.p+" جنيه"));cd.appendChild(el("p","","حوّل من رقم: "+(q.from||"—")));
+  function gone(){REQS=REQS.filter(function(z){return z.id!==q.id});renderAdm()}
+  cd.appendChild(btn("تفعيل","sm",function(){var u={};u["acc."+q.lid]=true;updateDoc(doc(db,"students",q.uid),u).then(function(){ACT[q.uid+"-"+q.lid]=true;return deleteDoc(doc(db,"requests",q.id))}).then(gone).catch(fail)}));
+  cd.appendChild(del("رفض",function(){deleteDoc(doc(db,"requests",q.id)).then(gone).catch(fail)}));
+  r.appendChild(cd)})}
+function admStudents(r){
+ var q=inp(SQ,"ابحث بالاسم أو الرقم");q.style.marginTop="4px";q.oninput=function(){SQ=q.value.trim();drawStu()};r.appendChild(q);
+ var fb=el("div","tabs");fb.style.cssText="grid-template-columns:1fr 1fr 1fr;margin-top:10px";
+ [["all","الكل"],["center","سنتر"],["online","أونلاين"]].forEach(function(f){fb.appendChild(btn(f[1],SF===f[0]?"on":"",function(){SF=f[0];renderAdm()}))});
+ r.appendChild(fb);var bx=el("div");bx.id="stuBox";r.appendChild(bx);drawStu()}
+function showSc(s){getDocs(collection(db,"students",s.id,"scores")).then(function(sn){var L=[];sn.forEach(function(d){var t=d.id;["sec1","prep3"].forEach(function(g){CH[g].forEach(function(c){c.l.forEach(function(x){if(x.id===d.id)t=x.t})})});L.push(t+": "+d.data().s+"/"+d.data().n)});SC[s.id]=L.length?L:["لسه ما حلش كويزات"];drawStu()}).catch(fail)}
+function upd(s,o){Object.assign(s,o);updateDoc(doc(db,"students",s.id),o).catch(fail);drawStu()}
+function drawStu(){
+ var b=$("stuBox");b.innerHTML="";
+ var L=STU.filter(function(s){return (SF==="all"||s.t===SF)&&(!SQ||(s.name+" "+s.phone).indexOf(SQ)>-1)});
+ if(!L.length){b.appendChild(el("p","","مفيش طلاب."));return}
+ L.forEach(function(s){
+  var cd=el("div","card");cd.style.marginBottom="12px";
+  cd.appendChild(el("b","",s.name+(s.off?" (موقوف)":"")));cd.appendChild(el("p","",GN[s.g]+" · "+(s.t==="center"?"سنتر":"أونلاين")+" · "+s.phone));
+  cd.appendChild(btn(OP[s.id]?"إخفاء الحصص":"الحصص","sm",function(){OP[s.id]=!OP[s.id];drawStu()}));
+  cd.appendChild(btn("الدرجات","sm",function(){showSc(s)}));
+  cd.appendChild(btn("غيّر الصف","sm",function(){upd(s,{g:s.g==="sec1"?"prep3":"sec1"})}));
+  cd.appendChild(btn(s.t==="center"?"خليه أونلاين":"خليه سنتر","sm",function(){upd(s,{t:s.t==="center"?"online":"center"})}));
+  cd.appendChild(btn(s.off?"رجّع الحساب":"أوقف الحساب",s.off?"sm":"sm bad",function(){upd(s,{off:!s.off})}));
+  cd.appendChild(btn("صفّر الأجهزة","sm",function(){deleteDoc(doc(db,"students",s.id,"dev","list")).then(function(){alert("اتصفّرت الأجهزة")}).catch(fail)}));
+  if(SC[s.id]){var sb=el("div","note");SC[s.id].forEach(function(t){sb.appendChild(el("div","",t))});cd.appendChild(sb)}
+  if(OP[s.id])CH[s.g].forEach(function(c){
+   cd.appendChild(el("b","",c.n)).style.display="block";
+   cd.appendChild(btn("فعّل الشابتر كله","sm",function(){var u={};c.l.forEach(function(x){ACT[s.id+"-"+x.id]=true;u["acc."+x.id]=true});updateDoc(doc(db,"students",s.id),u).catch(fail);drawStu()}));
+   c.l.forEach(function(x){var k=s.id+"-"+x.id;
+    cd.appendChild(row(ACT[k]?"✅":"⬜",x.t,"",ACT[k]?"إيقاف":"تفعيل",function(){var on=!ACT[k],u={};ACT[k]=on;u["acc."+x.id]=on?true:deleteField();updateDoc(doc(db,"students",s.id),u).catch(function(){ACT[k]=!on;drawStu();fail()});drawStu()}))})});
+  b.appendChild(cd)})}
+function drawEd(){
+ var b=$("edBody");b.innerHTML="";var x=EL,cd=el("div","card");
+ cd.appendChild(el("label","","اسم الحصة"));var t=inp(x.t);t.id="eT";cd.appendChild(t);
+ cd.appendChild(el("label","","السعر بالجنيه"));var p=inp(x.p,"","number");p.id="eP";p.inputMode="numeric";cd.appendChild(p);
+ cd.appendChild(el("label","","وقت الكويز بالدقايق (0 = من غير وقت)"));var mm=inp(x.m||0,"","number");mm.id="eM";mm.inputMode="numeric";cd.appendChild(mm);
+ [["s","لينك فيديو حل الكويز"],["e","لينك فيديو حصة الشرح"],["h","لينك فيديو الواجب"]].forEach(function(f){
+  cd.appendChild(el("label","",f[1]));var i=inp(x[f[0]],"https://youtu.be/...");i.id="e_"+f[0];i.dir="ltr";cd.appendChild(i)});
+ b.appendChild(cd);b.appendChild(el("h2","","أسئلة الكويز")).style.marginTop="18px";
+ x.q.forEach(function(q,qi){var w=el("div","card");w.style.marginBottom="12px";
+  var qt=inp(q.q,"نص السؤال");qt.className="eq";w.appendChild(qt);
+  for(var k=0;k<3;k++){var d=el("div","orow"),rd=document.createElement("input");rd.type="radio";rd.name="ea"+qi;rd.value=k;rd.checked=(q.a===k);
+   var oi=inp(q.o[k]||"","الاختيار "+(k+1));oi.className="eo"+qi;d.appendChild(rd);d.appendChild(oi);w.appendChild(d)}
+  w.appendChild(el("p","","اختار الدائرة جنب الإجابة الصح")).style.marginTop="8px";
+  w.appendChild(del("حذف السؤال",function(){sync();x.q.splice(qi,1);drawEd()}));b.appendChild(w)});
+ b.appendChild(btn("＋ سؤال جديد","btn ghost",function(){sync();x.q.push({q:"",o:["","",""],a:0});drawEd()}));
+ b.appendChild(btn("حفظ الحصة","btn",function(){sync();saveLes(x);saveCat(AG);renderAdm()}));
+ b.appendChild(del("حذف الحصة",function(){CH[AG].forEach(function(c){var i=c.l.indexOf(x);if(i>-1)c.l.splice(i,1)});deleteDoc(doc(db,"lessons",x.id)).catch(fail);saveCat(AG);renderAdm()}));show("ed")}
+function sync(){var x=EL;x.t=$("eT").value.trim()||x.t;x.p=+$("eP").value||0;x.m=Math.max(0,+$("eM").value||0);
+ ["s","e","h"].forEach(function(k){x[k]=$("e_"+k).value.trim()});
+ x.q=[].map.call(document.querySelectorAll(".eq"),function(qe,qi){
+  var c=document.querySelector("input[name=ea"+qi+"]:checked"),cc=c?+c.value:0,o=[],a=0;
+  [].forEach.call(document.querySelectorAll(".eo"+qi),function(i,k){var v=i.value.trim();if(v){if(k===cc)a=o.length;o.push(v)}});
+  return {q:qe.value.trim(),o:o,a:a}})}
+$("aOut").onclick=function(){signOut(auth)};
+$("tC").onclick=function(){AT="c";renderAdm()};$("tS").onclick=function(){AT="s";renderAdm()};
+$("tR").onclick=function(){AT="r";renderAdm()};
+$("edBack").onclick=function(){sync();saveLes(EL);saveCat(AG);renderAdm()};
+onAuthStateChanged(auth,function(u){if(BUSY)return;
+ if(!u){U=null;var em=$("err").textContent;setMode("new");$("err").textContent=em;show("auth");return}
+ route(u).catch(function(){show("auth");$("err").textContent="حصل خطأ في التحميل. جرّب تاني."})});
+</script>
+</body>
+</html>
